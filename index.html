@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Бесплатный расчёт участия в торгах по банкротству. Проверьте задаток и этапы снижения цены участка, расходы и цель перепродажи на двух примерах или своём лоте.">
+<meta name="theme-color" content="#115849">
+<title>Землемер • Бесплатный расчёт до задатка</title>
+<style>:root{--ink:#172f2b;--green:#115849;--shade:#0b453d;--lime:#ccf399;--pale:#e5f1e7;--fog:#f3f5ef;--line:#d9e2dc;--muted:#526a63;--copper:#855226;--cream:#fff0d6;--panel:#fff;--radius:21px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);background:var(--fog);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.48;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit;max-width:100%}
+button{border:0;cursor:pointer;background:none;padding:0;transition:background .15s,box-shadow .15s}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #228369;outline-offset:3px}
+a{color:var(--green);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover,.link:hover{color:#267f5d}
+button svg,a svg{flex-shrink:0;vertical-align:middle}
+h1,h2,h3,p,dt,dd,dl{margin:0}
+h1,h2,h3{letter-spacing:-.032em;line-height:1.13}
+h1{font-size:clamp(35px,4.8vw,60px);letter-spacing:-.048em}
+h2{font-size:clamp(22px,2.4vw,27px)}
+h3{font-size:21px}
+p+p{margin-top:9px}
+small,.sm{font-size:13px;line-height:1.46}
+.note{font-size:14px;line-height:1.48}
+.muted,small{color:var(--muted)}
+[hidden],.paper{display:none!important}
+.wrap{width:min(1128px,calc(100% - 88px));margin:auto}
+.mast,.brand,.mast nav,.actions,.section-title,.spaced,.headRow,.lotInfo,.sourceLine,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mast{padding:21px 0;border-bottom:1px solid #ced8d0}
+.brand{text-decoration:none;letter-spacing:-.04em;font-size:24px;line-height:1;font-weight:750;color:var(--ink);gap:10px}
+.mast nav{gap:31px}
+.mast nav a{font-size:15px;text-decoration:none}
+.outline,.solid{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:620;padding:12px 17px;border-radius:12px;line-height:1.2}
+.outline{color:var(--green);border:1px solid #b1c5bd;background:#fcfdf9}
+.outline:hover:not(:disabled){background:var(--pale)}
+.solid{background:var(--green);color:white}
+.solid:hover:not(:disabled){background:#0b4134}
+.link{color:var(--green);font-weight:650;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.hero{padding:47px 0 30px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.hero p{margin-top:14px;max-width:685px;color:var(--muted);font-size:18px;line-height:1.48}
+.kicker,.eyebrow,.tiny{color:var(--green);font-size:12px;font-weight:680;letter-spacing:.078em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dot{width:9px;height:9px;background:#358158;border-radius:50%}
+.lite{color:#9eaca5}
+.edition{white-space:nowrap;display:grid;padding-left:22px;border-left:1px solid #bdcec4;color:var(--muted);font-size:14px;margin:0 12px 5px 0}
+.edition strong{font-size:19px;color:var(--ink);margin:2px 0 4px;letter-spacing:-.03em}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.choices button{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px 22px;display:grid;gap:3px;line-height:1.3}
+.choices button:hover{border-color:var(--green)}
+.choices button[aria-pressed=true]{background:#e5f1e5;box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green)}
+.choices button[aria-pressed=true]:after{content:"✓";position:absolute;right:17px;top:17px;font-size:14px;color:#fff;background:var(--green);width:21px;height:21px;border-radius:50%;text-align:center;line-height:21px}
+.choices .tiny{font-size:11px;padding-right:15px}
+.choices strong{font-size:21px;letter-spacing:-.032em;margin-top:3px}
+.choices span:last-child{font-size:14px;color:var(--muted)}
+.lotInfo{margin:33px 0 18px;flex-wrap:wrap}
+.lotInfo p{margin-top:5px;color:var(--muted)}
+.lotInfo p.sm{margin-top:8px}
+.linkset{display:flex;gap:6px;flex-direction:column;align-items:flex-end;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr);gap:20px}
+.grid>*,.twocol>*,.ownLine>*,.ownTop>*,.offergrid>*{min-width:0}
+.panel{padding:25px 26px;background:#fff;border-radius:var(--radius);border:1px solid var(--line)}
+.summaryBox{position:relative;overflow:hidden;padding:28px 30px;background:var(--shade);color:#fff;border-radius:var(--radius)}
+.summaryBox:before{content:"";position:absolute;right:-10px;top:20px;opacity:.13;width:39%;height:43%;transform:rotate(-25deg);background:repeating-linear-gradient(90deg,transparent 0 53px,#e6ffae 53px 54px),repeating-linear-gradient(180deg,transparent 0 30px,#e6ffae 30px 31px);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.summaryBox>*{position:relative}
+.summaryBox .kicker{color:var(--lime)}
+.pill{display:inline-flex;align-items:center;padding:6px 12px;font-size:13px;font-weight:640;border-radius:18px}
+.pill.ok{background:var(--lime);color:var(--shade)}
+.pill.no{background:var(--cream);color:#663c18}
+.heroSum{font-size:clamp(46px,6.6vw,74px);font-weight:690;letter-spacing:-.053em;line-height:1.09;margin:13px 0 8px;overflow-wrap:anywhere}
+.when{font-size:20px;font-weight:580;letter-spacing:-.01em}
+.until{color:#c3d7cf;font-size:14px;margin-top:3px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;border-top:1px solid #447268;margin-top:22px;padding-top:21px}
+.facts dt{font-size:14px;color:#d4e4dd}
+.facts dd{font-size:clamp(22px,2.45vw,30px);font-weight:650;letter-spacing:-.032em;line-height:1.2;margin:3px 0;overflow-wrap:anywhere}
+.facts small{color:#bbd4c8;display:block}
+.facts>div:nth-child(3) dd{color:var(--lime)}
+.limitwarn{font-size:16px;color:#ffe1a9;margin-top:18px}
+.callout,.subtle{padding:16px 19px;font-size:15px;background:#e5efe5;color:#204e42;margin-top:11px;border-radius:14px}
+.callout.amber,.alert{background:var(--cream);color:#653b15}
+.return{margin-top:12px}
+.settings h2{margin-bottom:20px}
+label,legend{display:block;color:#2e4943;font-size:14px;font-weight:600}
+label+label,.settings small+label,fieldset{margin-top:16px}
+input,textarea,select{display:block;width:100%;border:1px solid #c9d6cd;background:#f9fbf7;font-size:19px;line-height:1.4;padding:12px 14px;margin-top:6px;border-radius:12px;font-weight:560;letter-spacing:-.01em}
+input::placeholder{font-weight:400;font-size:16px;color:#71847f}
+input:focus,textarea:focus,select:focus{outline:2px solid #4f876e;outline-offset:1px}
+textarea{font-weight:400;resize:vertical;font-size:16px}
+fieldset{padding:0;border:none;margin-left:0;margin-right:0;min-width:0}
+legend{padding:0}
+.settings small,.offer small{display:block;margin-top:8px}
+.factor{display:flex;margin-top:7px;gap:5px;background:#eff3ef;padding:4px;border-radius:13px}
+.factor button{flex:1;padding:9px;border-radius:9px;font-size:17px;font-weight:600}
+.factor button[aria-pressed=true]{color:white;background:var(--green)}
+.sep{border-top:1px solid var(--line);margin:23px 0 19px}
+.subtle{font-size:14px;margin-top:17px;padding:13px 14px;background:#f0f3ed}
+.summary{display:grid;gap:7px;margin-top:15px;border-radius:13px;background:var(--pale);padding:16px}
+.summary span{display:flex;gap:5px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.summary b{color:var(--shade)}
+.summary+p{font-size:13px;margin-top:8px}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:19px}
+.actions.spaced{justify-content:space-between;gap:9px}
+.warntext:not(:empty){display:block;font-weight:600;color:#9e4118;font-size:14px;margin-top:10px}
+.small{margin-top:13px;padding:18px 22px;font-size:14px}
+.small summary{cursor:pointer;font-weight:650;font-size:16px}
+.small p{margin-top:10px;color:var(--muted)}
+.schedule,.custom{margin-top:19px}
+.section-title small{white-space:nowrap}
+.section-title+p{margin-top:11px}
+.schedule table{margin-top:15px;width:100%}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:15px;text-align:right}
+th{font-size:13px;color:var(--muted);font-weight:580}
+td,th{padding:12px 6px;border-bottom:1px solid #dce5de}
+td:first-child,th:first-child{text-align:left;padding-left:10px}
+td:last-child,th:last-child{padding-right:10px}
+td small{display:block;font-size:12px;margin-top:3px}
+.date{font-weight:620;color:var(--green);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+tr[data-index]{cursor:pointer}
+tr[data-index]:hover{background:#edf3e6}
+tr.focus{background:#e1f3df;color:#114c32;box-shadow:inset 3px 0 var(--green)}
+tr.elision td{text-align:center;padding:6px;color:var(--muted);font-size:12px;background:var(--fog)}
+.footnote{font-size:13px;color:var(--muted);margin-top:17px}
+.more{margin-top:16px}
+.evi{margin-top:39px}
+.alert{padding:23px 25px;border:1px solid #ecd7ad;border-radius:18px;display:flex;gap:14px;align-items:flex-start;margin:18px 0}
+.alert h3{margin-bottom:6px}
+.badge{flex-shrink:0;color:#815221;border:2px solid #815221;border-radius:50%;font-weight:700;width:23px;height:23px;line-height:19px;text-align:center}
+.twocol,.ownTop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.evi article h3{margin:12px 0}
+.evi article p{color:#405a53}
+.compar,.todo{margin-top:17px}
+.compar p{max-width:82ch;margin-bottom:15px}
+.comparison{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:150px 195px 1fr;gap:12px}
+.comparison>b{font-size:18px}
+.comparison span{color:var(--muted)}
+.sourceLine{flex-wrap:wrap;font-size:14px;border-top:1px solid var(--line);padding-top:17px;justify-content:flex-start;gap:12px 18px}
+.todo h3{margin-top:0!important}
+.todo ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;list-style:none;padding:0;margin:20px 0}
+.todo li span{display:block;font-size:13px;color:var(--green);font-weight:680;margin-bottom:4px}
+.todo .note{border-top:1px solid var(--line);padding-top:14px}
+.offer{margin-top:26px;padding:33px;background:#e4eedf;border:1px solid #cbdbca}
+.offergrid{display:grid;grid-template-columns:3fr 1fr;gap:45px;margin:14px 0}
+.offergrid h2{margin-bottom:14px}
+.offerPrice{display:flex;flex-direction:column;gap:6px;justify-content:center;align-items:flex-start;border-left:1px solid #b7c8b7;padding-left:28px}
+.offerPrice strong{font-size:38px;letter-spacing:-.044em}
+
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
+.ownTop{margin:19px 0}
+.ownTop label,.ownLine label{margin:0}
+.ownTop input,.ownLine input{font-size:16px;font-weight:490;padding:11px}
+.ownLine{display:grid;grid-template-columns:1.5fr 1.5fr 1fr 1fr 36px;gap:12px;align-items:end;margin-top:12px;padding-top:13px;border-top:1px solid var(--line)}
+.remove{font-size:23px;padding:4px;color:#7e4624}
+@media(min-width:781px) and (max-width:1080px){
+ .wrap{width:calc(100% - 52px)}.grid{gap:13px}.panel{padding:21px}.summaryBox{padding:22px}.headRow{flex-wrap:wrap;gap:8px}
+ .schedule{padding:17px 12px}.schedule table{font-size:14px}.schedule td{padding:9px 5px}.choices button{padding:16px}
+ .ownLine{grid-template-columns:1fr 1fr}.remove{justify-self:end}.choices .tiny{font-size:10px}
+ .facts{gap:14px}.mast nav{gap:13px;font-size:14px}.mast nav a{font-size:14px}.offergrid{gap:25px}
+}
+@media(max-width:780px){
+ .wrap{width:calc(100% - 32px)}.mast{padding:15px 0}.brand{font-size:21px;gap:7px}.brand svg{width:31px;height:31px}
+ .mast nav,.edition{display:none}.mast .outline{font-size:13px;padding:10px 11px}.hero{padding:30px 0 21px}.hero p{font-size:16px;margin-top:11px}
+ .choices{grid-template-columns:1fr;gap:8px}.choices button{padding:12px 15px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:space-between;border-radius:13px}
+ .choices button[aria-pressed=true]:after,.choices .tiny{display:none}.choices strong{font-size:17px;margin:0}.choices span:last-child{font-size:13px}
+ .lotInfo{margin:23px 0 16px;gap:10px}.lotInfo p{font-size:14px}.lotInfo p.sm{font-size:12px}.linkset{flex-direction:row;align-items:flex-start;gap:9px 18px;flex-wrap:wrap;font-size:13px}
+ .grid,.twocol,.ownTop,.offergrid,.todo ol{grid-template-columns:1fr;gap:14px}
+ .grid{display:flex;flex-direction:column}.grid>div{display:contents}#result{order:1}.settings{order:2}.schedule{order:3;margin:0}.small{order:4;margin:0}
+ .panel{border-radius:17px;padding:20px}.summaryBox{padding:21px;border-radius:18px}.headRow{flex-wrap:wrap;gap:9px}
+ .heroSum{font-size:clamp(40px,10.5vw,60px);margin-top:16px}.when{font-size:17px}.until{font-size:13px}
+ .facts{gap:15px 9px;padding-top:17px;margin-top:16px}.facts dd{font-size:clamp(19px,5.1vw,25px)}.facts dt,.facts small{font-size:12px}
+ .callout{font-size:14px}.alert{gap:10px;padding:17px;font-size:15px}
+ .schedule{padding:17px 9px}.schedule .section-title,.schedule .note,.footnote{padding:0 7px}.schedule table{font-size:clamp(11px,3.3vw,15px);table-layout:fixed}.schedule th{font-size:12px}.schedule td,.schedule th{padding:9px 3px;overflow-wrap:anywhere}.schedule td small{font-size:10px}
+ .schedule td:first-child,.schedule th:first-child{width:25%;padding-left:6px}.schedule .more{margin-left:7px}
+ .comparison{grid-template-columns:1fr 1fr;gap:5px}.comparison span{grid-column:1/-1}.comparison strong{text-align:right;font-size:15px}
+ .todo li{display:flex;gap:10px}.offerPrice{border-left:0;border-top:1px solid #b7c8b7;padding:15px 0 0;gap:3px}.offerPrice strong{font-size:33px}
+ .section-title{flex-wrap:wrap;gap:5px}.ownLine{grid-template-columns:1fr 1fr;gap:10px}.ownLine label:nth-child(-n+2){grid-column:1/-1}.ownLine .remove{justify-self:start}
+ footer{display:grid;gap:8px;padding:18px 0 32px}
+}
+@media(max-width:380px){.wrap{width:calc(100% - 22px)}.mast{gap:5px}.brand{font-size:19px}.mast .outline{font-size:12px}.choices button{padding:13px 11px}.summaryBox{padding:16px}.schedule table{font-size:11px}.facts dt{font-size:11px}.facts dd{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.miniRisk{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:15px;font-weight:600;background:#fff0d6;padding:11px 16px;border-radius:13px;color:#75421e}
+.miniRisk a{color:inherit;text-decoration:none}
+.miniRisk span{display:inline-block;width:19px;height:19px;border:1.6px solid currentColor;border-radius:50%;line-height:16px;text-align:center;flex-shrink:0}
+#stress{display:block;text-align:left;margin-top:8px;line-height:1.5}
+.credits{line-height:1.55;display:block;font-size:12px;color:#52675f;margin-top:8px}.credits a{text-decoration:none}
+
+.review{margin:23px 0 17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0}
+.review summary{cursor:pointer;font-size:17px;font-weight:650;letter-spacing:-.02em;color:var(--green)}
+.review>p{margin:10px 0 12px}
+.review h3{margin-top:24px}
+.review textarea,.review input,.review select{font-size:16px;font-weight:460}
+.review input,.review select{padding:10px 12px}
+.tick{display:flex;align-items:flex-start;gap:8px;font-weight:500;cursor:pointer;margin-top:12px}
+.tick input{width:18px;height:18px;flex-shrink:0;margin:1px 0 0;accent-color:var(--green)}
+.adFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;border-radius:14px;padding:17px;background:#f1f5f0;margin-top:13px}
+.adFields label{margin:0}.adFields .span2{grid-column:span 2}.adFields .tick,.adFields strong{grid-column:1/-1}
+.statusLine{background:var(--pale);border-radius:15px;margin-top:15px;padding:17px}
+.statusLine .link{margin-top:8px}
+.statusLine p{margin-bottom:4px}
+@media(max-width:850px){.adFields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.adFields{padding:13px;gap:12px}.adFields label{font-size:13px}.adFields input{padding:8px;font-size:15px}.adFields label:last-of-type{font-size:14px}.adFields label:has(input[type=date]){grid-column:1/-1}}
+#bulkInfo>p{margin-top:16px;color:var(--shade)}.tableClip{width:100%;overflow:auto}.tableClip table{min-width:590px}
+
+@page{size:A4;margin:0}
+@media print{
+ html,body{width:210mm;margin:0;background:#fff;color:#152f29;font-size:10pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .screen{display:none!important}.paper{display:block!important}
+ .paper:empty:after{content:"Сначала заполните все поля расчёта.";display:block;padding:20mm}
+ .sheet{width:210mm;padding:12mm 15mm 11mm;min-height:296.3mm;display:flex;flex-direction:column;break-after:page;position:relative}
+ .sheet:last-child{break-after:auto}.sheet>*{flex-shrink:0}
+ .ptop,.pfoot,.plinks,.pcells,.pcomp{display:flex;align-items:center;justify-content:space-between}
+ .ptop{padding-bottom:3.8mm;border-bottom:.3mm solid #adc1b4;font-size:10pt;color:var(--muted)}
+ .ptop strong{font-size:15pt;letter-spacing:-.4pt;color:var(--green)}.ptop strong span{color:#317254;padding-right:2pt}
+ .ptop>b{font-size:9pt;letter-spacing:.9pt}
+ .plabel,.pupper{text-transform:uppercase;letter-spacing:.9pt;font-weight:650;font-size:8.5pt;color:var(--green);margin:5.7mm 0 2.4mm}
+ .sheet h1{font-size:24pt;margin:0 0 2.4mm;letter-spacing:-.85pt}
+ .sheet p{font-size:10pt;margin:0;line-height:1.39}.sheet p+p{margin-top:1.6mm}
+ .sheet .plead{font-size:11pt;color:#40584d}
+ .plinks{gap:1.2mm 4.4mm;justify-content:flex-start;flex-wrap:wrap;font-size:9pt;margin-top:1.8mm}
+ .plinks a{white-space:nowrap;line-height:1.6}
+ .ptarget{background:var(--shade);color:#fff;padding:5.7mm 6.3mm;border-radius:4mm;position:relative;margin:5mm 0 4mm}
+ .pupper{color:#cdf0a3;margin:0 0 1.8mm;letter-spacing:.7pt}.pbig{font-size:29pt;font-weight:680;line-height:1.12;letter-spacing:-.95pt}
+ .pline{margin-top:2mm;font-size:10.8pt}.pstatus{position:absolute;right:5.5mm;top:7mm;background:#cff19f;font-size:9pt;border-radius:5mm;font-weight:650;color:var(--shade);padding:1.8mm 3.2mm;max-width:67mm}
+ .pcells{align-items:flex-start;gap:4mm;margin-bottom:4mm}
+ .pcell{display:grid;gap:1mm;flex:1;min-width:0}
+ .pcell span,.pcell small{color:var(--muted);font-size:8.7pt}.pcell strong{font-size:14pt;letter-spacing:-.35pt;overflow-wrap:anywhere;line-height:1.22}
+ .pinfo,.prisk{background:#edf4e6;padding:3.7mm 4.2mm;font-size:10pt;border-radius:2.5mm;font-weight:530;line-height:1.38}
+ .prisk{background:#fff0d6;color:#633f1a;margin-top:1mm}
+ .sheet h2{font-size:13.6pt;letter-spacing:-.32pt;margin:5.4mm 0 2.4mm;line-height:1.23}
+ .sheet table{font-size:9.6pt;width:100%;margin-bottom:2.5mm}
+ .sheet th{font-size:8.5pt;color:#53675d}.sheet td,.sheet th{padding:2.35mm 2mm;overflow-wrap:anywhere}
+ .sheet td:nth-child(2),.sheet th:nth-child(2){text-align:left}
+ .sheet tr.focus{font-weight:680}
+ .sheet .pnote{font-size:9pt;color:#4f625b;line-height:1.36}
+ .pfoot{margin-top:auto;padding-top:3mm;border-top:.3mm solid #becdc3;color:#52675f;font-size:8.3pt}
+ .sheet>.pnote:last-of-type{padding-bottom:4mm}
+ .pcomp{align-items:flex-start;justify-content:flex-start;gap:3mm;padding:2.4mm 0;border-bottom:.2mm solid #d5e0d9;font-size:9.5pt}
+ p+.pcomp{margin-top:1.8mm;border-top:.25mm solid #d5e0d9}.pcomp b{flex:0 0 28mm;color:var(--green)}
+ .sheet ol{padding:0 0 0 5.2mm;margin:0}.sheet li{padding-left:1.4mm;margin-bottom:1.1mm}.sheet li::marker{font-weight:bold;color:var(--green)}
+ .prefs{padding-top:2mm;margin-top:2.8mm;border-top:.25mm solid #d5e0d9;font-size:9.3pt;margin-bottom:2.4mm}
+ .prefs .plinks{margin-top:1mm;font-size:8.9pt}
+ .sheet.second h2{margin-top:4.7mm;margin-bottom:2mm}
+ .sheet.tight{padding-top:10mm;padding-bottom:9mm}.sheet.tight .plabel{margin-top:3.6mm}.sheet.tight h2{margin-top:3.5mm}
+ .sheet.tight .pcomp{padding:1.7mm 0;font-size:9.1pt}
+ .sheet.tight p,.sheet.tight ol{font-size:9.4pt}.sheet.tight .pnote{font-size:8.6pt}
+}
+@media print{
+ .pinfo{background:#fff0d6;color:#633f1a}
+ .sheet .plinks a{white-space:normal;overflow-wrap:anywhere}
+ .sheet .pbig{max-width:92mm;overflow-wrap:anywhere}
+ .sheet .pcell strong{font-variant-numeric:tabular-nums}
+}
+@media print{.sheet .credits{font-size:8pt;margin-top:1.5mm}.sheet .credits a{color:inherit}}
+.mast .learn{text-decoration:none}
+.front{display:grid;grid-template-columns:1.13fr 1fr;gap:46px;align-items:center;margin:43px 0 46px}
+.pitch h1{font-size:clamp(54px,6.45vw,82px);letter-spacing:-.061em;line-height:1.005;margin:15px 0 21px}
+.pitch p{font-size:19px;color:var(--muted);max-width:510px;line-height:1.53}
+.startButtons{display:flex;align-items:center;gap:21px;flex-wrap:wrap;margin-top:27px}
+.startButtons a{font-size:15px}.solid{text-decoration:none}.solid:hover{color:white}
+.startButtons .solid{padding:16px 21px}
+.quick{border-radius:26px;padding:27px 32px 24px;color:white;background:linear-gradient(125deg,#0b493e,#123e38);overflow:hidden;position:relative}
+.quick>*{position:relative}.quick .terrain{position:absolute;right:-20px;top:-30px;width:62%;opacity:.14;pointer-events:none}
+.micro{font-size:11.5px;letter-spacing:.085em;font-weight:650;text-transform:uppercase;color:#bce6a0;margin-bottom:19px}
+.quick label{color:#d8e6e1;font-weight:550;font-size:15px}
+#quickPrice{font-size:clamp(37px,3.55vw,49px);line-height:1.17;font-weight:680;letter-spacing:-.04em;margin:4px 0 7px}
+.quick input[type=range]{accent-color:#cafa91;background:transparent;cursor:pointer;width:100%;margin:0;padding:0;border:0;height:24px}
+.rangeEnds,.qrow{display:flex;justify-content:space-between}
+.rangeEnds{font-size:12px;color:#cbdcd5;margin-bottom:17px}
+.qrow{display:grid;grid-template-columns:1fr 1.05fr;gap:12px;border-top:1px solid #477469;padding-top:15px}
+.qrow span{display:block;color:#cedfd8;font-size:14px}.qrow strong{display:block;font-size:clamp(21px,2.1vw,28px);font-weight:640;letter-spacing:-.04em}
+#quickLimit{color:#cefa9f}
+.quick p{color:#c4d9d3;font-size:13px;margin:12px 0 17px}
+#qUse{width:100%;background:#cffa99;color:#123d32;padding:13px 15px;display:flex;align-items:center;gap:10px;justify-content:space-between;border-radius:12px;font-size:15px;font-weight:675}
+#qUse:hover{background:#e2ffba}#qUse span{font-size:21px;line-height:1}
+.lotHeading{margin-bottom:18px}
+.demoNote{background:#fff;padding:14px 18px;font-size:15px;border-radius:13px;margin:18px 0 8px}
+#pilot .actions{gap:20px}#printHint{margin-top:12px;color:#38584c}
+.earlyPrint{margin:18px 0 0;width:100%}.earlyPrint .outline{width:100%}
+@media(min-width:781px) and (max-width:1030px){.front{gap:22px;grid-template-columns:1fr 1fr}.pitch p{font-size:17px}.pitch h1{font-size:6.7vw}.quick{padding:23px}.qrow span{font-size:13px}.qrow strong{font-size:23px}.mast .learn{font-size:14px;padding:11px}}
+@media(max-width:780px){
+ .front{display:flex;flex-direction:column;align-items:stretch;gap:26px;margin:29px 0 31px}
+ .pitch h1{font-size:clamp(46px,11.9vw,66px);margin:14px 0 14px;letter-spacing:-.05em}
+ .pitch p{font-size:16px;max-width:unset}.pitch .eyebrow{font-size:10px;gap:8px}.startButtons{gap:12px 16px;margin-top:20px}
+ .startButtons a{font-size:14px}.startButtons .solid{padding:13px 14px}.lotHeading{margin-bottom:13px}
+ .quick{padding:21px 22px 19px;border-radius:21px}.quick .micro{margin-bottom:13px;font-size:10px}.quick p{font-size:12px;margin:9px 0 14px}
+ .qrow span{font-size:13px}.qrow strong{font-size:23px}#qUse{font-size:14px;padding:13px}
+ .offerPrice{align-items:flex-start}.learn{white-space:nowrap}#pilot .actions{gap:14px}
+}
+@media(max-width:430px){.startButtons a{font-size:13px}.startButtons .solid{padding:13px 10px}.startButtons{gap:12px}.mast .learn{font-size:12px;padding:10px}.pitch .eyebrow{letter-spacing:.06em}.qrow strong{font-size:21px}}
+@media(max-width:360px){.quick{padding:17px}.qrow span{font-size:12px}.qrow strong{font-size:20px}.pitch .eyebrow{font-size:9px}.mast .learn{font-size:11px}.startButtons a{font-size:13px}}
+@media screen{
+#qUse{justify-content:center}.kicker,.eyebrow,.tiny,.micro,.choices .tiny,.pitch .eyebrow,.quick .micro{font-size:12px}
+select{appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,#295649 50%),linear-gradient(135deg,#295649 50%,transparent 50%);background-size:6px 6px,6px 6px;background-position:calc(100% - 19px) 50%,calc(100% - 13px) 50%;background-repeat:no-repeat}
+.lotInfo p.sm,.miniRisk,.pill,.rangeEnds,.quick p,.when+.until,.sourceLine,.startButtons a,.mast .learn,.facts dt,.qrow span,.footnote{font-size:14px}
+.summaryBox .kicker{font-size:12px}.quick .micro{font-size:13px}.quick p{line-height:1.5}.qrow span{letter-spacing:-.01em}
+.custom p,.callout,.settings .subtle,.offer small{font-size:15px}
+.choices strong{font-size:clamp(18px,2.1vw,22px)}.earlyPrint .outline{font-size:16px}
+}
+@media screen and (max-width:780px){
+.startButtons a{font-size:14px}.startButtons .solid{padding:13px 15px}.mast .learn{font-size:14px}
+.choices button{padding:15px 13px}.choices span:last-child{font-size:14px}
+.pitch .eyebrow{letter-spacing:.045em;font-size:12px}.quick p{font-size:14px}.schedule table{font-size:14px;min-width:465px;table-layout:auto}.schedule td small{font-size:12px}
+.schedule td,.schedule th{padding:10px 6px}.schedule th{font-size:13px}#stages{overflow:auto}
+.facts dt{font-size:14px}.facts small{font-size:13px}
+}
+@media screen and (max-width:470px){
+ .mast .learn{font-size:13px;padding:11px 9px}.startButtons{display:grid;grid-template-columns:1fr;gap:14px;text-align:center}.startButtons a{font-size:16px}
+ .pitch .eyebrow{font-size:12px}.choices button{gap:4px}.choices strong{font-size:17px}
+ .quick .micro{letter-spacing:.045em;font-size:12px}.when+.until{font-size:14px}
+}
+@media screen and (max-width:360px){.brand{font-size:18px}.mast .learn{font-size:12px}.pitch .eyebrow{letter-spacing:0;font-size:12px}.mast{gap:3px}.brand svg{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<header class="wrap mast screen">
+ <a class="brand" href="#home" aria-label="Землемер. В начало"><svg viewBox="0 0 42 42" width="38" height="38" fill="none" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#115849"/><g stroke="#c3ef79" stroke-width="2.1" stroke-linejoin="round"><path d="M7 17 20 9 35 15 21 24Z" fill="#c3ef79"/><path d="m7 22 14 7 14-9M7 27l14 7 14-9"/></g></svg>Землемер</a>
+ <nav><a href="#lotsAnchor">Примеры</a><a href="#custom" data-own>Мой участок</a><a href="#evidence" data-proof>Что проверить</a></nav>
+ <a href="#pilot" class="outline learn">Об отчёте за 990 ₽</a>
+</header>
+<main id="home" class="wrap screen">
+ <div class="front">
+  <div class="pitch">
+   <div class="eyebrow">Торги по банкротству <span class="lite">/</span> Бесплатно</div>
+   <h1>Сколько дать<br>за участок?</h1>
+   <p>Найдите этап торгов, который укладывается в ваш бюджет. Учтите задаток, расходы и торг при перепродаже.</p>
+   <div class="startButtons"><a class="solid" href="#custom" data-own>Посчитать свой участок</a><a href="#lotsAnchor">Открыть примеры</a></div>
+  </div>
+  <div class="quick">
+   <svg class="terrain" viewBox="0 0 260 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none"><g stroke="#d7f8af" stroke-width="1"><path d="M8 3l44 79 48-22 38 60-47 25 29 69M77-9l41 65 67-35 29 52 43-27M95-8l31 47 63-31 31 51 39-22M127 72l33 58 65-34 31 60M25 181l59-28M49 218l51-26M112 200l103-54 42 51M159 130l30 56M207 106l22 33M129 75l65-34M194 41l40 74M179 50l-45 24 32 48 39-20zM154 82l33-17M150 91l33-17M48 85l47-25M86 147l57-30M-3 116l108-52M12 140l42-22 18 31M196 198l59-30"/></g><path d="M117 53l67-32 31 52-67 34z" fill="#ceef96" stroke="#dcffc7" stroke-width="2"/></svg>
+   <div class="micro">Быстрый расчёт &nbsp; / &nbsp; пример</div>
+   <label for="quickAsk">За сколько хотите выставить участок</label>
+   <div id="quickPrice">300 000 ₽</div>
+   <input type="range" min="60000" max="400000" value="300000" id="quickAsk" step="5000" aria-label="За сколько хотите выставить участок в рублях">
+   <div class="rangeEnds"><span>60 тыс.</span><span>400 тыс.</span></div>
+   <div class="qrow"><div><span>После торга</span><strong id="quickNet">255 000 ₽</strong></div><div><span>Предел покупки</span><strong id="quickLimit">107 500 ₽</strong></div></div>
+   <p>Цель 2× от вложений · расходы 20 000 ₽ · торг 15%. Условный расчёт без оценки рынка.</p>
+   <button id="qUse">Сравнить с графиком МЭТС</button>
+  </div>
+ </div>
+ <div class="section-title lotHeading" id="lotsAnchor"><h2>Проверьте график снижения</h2><small>Снимки двух торгов от 20.12.2026</small></div>
+
+ <div role="group" aria-label="Выберите участок" class="choices" id="lots">
+  <button data-lot="zar" aria-pressed="true"><span class="tiny">Московская область</span><strong>СНТ «Родник-3»</strong><span>12 соток · МЭТС</span></button>
+  <button data-lot="khv" aria-pressed="false"><span class="tiny">Хабаровский край</span><strong>СНТ «Планета»</strong><span>6 соток · ЦДТ</span></button>
+  <button data-lot="own" aria-pressed="false"><span class="tiny">Калькулятор</span><strong>+ Свой участок</strong><span>По данным извещения</span></button>
+ </div>
+ <section class="panel custom" id="custom" hidden>
+  <div class="section-title"><h2>Параметры вашего лота</h2><button class="link" id="clearOwn">Очистить поля</button></div>
+  <p class="muted note">Данные остаются в этой вкладке. Возьмите из извещения цены, суммы задатков и время начала этапов по Москве. Добавьте только интересующие периоды.</p>
+  <div class="ownTop">
+  <label>Кадастровый номер<input id="cad" maxlength="24" placeholder="00:00:0000000:00" autocomplete="off"></label>
+  <label>Ссылка на лот ЭТП, если есть<input id="etp" type="url" maxlength="500" placeholder="https://…" autocomplete="off"></label>
+  </div>
+  <details class="review bulk">
+ <summary>Вставить таблицу этапов с МЭТС или ЦДТ</summary>
+ <p class="note muted">Скопируйте только строки нужного лота, без заголовков и реквизитов. Данные не отправляются на сервер. После переноса сверьте каждую строку по извещению. Поддерживается до 20 этапов.</p>
+ <div class="ownTop">
+ <label>Формат<select id="scheduleType"><option value="mets">МЭТС · цена и задаток</option><option value="cdt">ЦДТ · цена и число заявок</option><option value="plain">Таблица из четырёх столбцов</option></select></label>
+ <label hidden id="depRateLabel">Задаток от цены этапа, %<input id="depRate" placeholder="Если это прямо указано" inputmode="decimal"></label>
+ </div>
+ <p class="note muted" id="impNote"></p>
+ <label>Строки графика<textarea rows="4" id="bulk" maxlength="16000" autocomplete="off" spellcheck="false"></textarea></label>
+ <div class="actions"><button id="analyzeBulk" class="outline">Проверить строки</button><button id="importBulk" class="solid" hidden>Заполнить этапы</button><button id="cancelBulk" class="link">Очистить вставку</button></div>
+ <div role="status" id="bulkInfo"></div>
+</details>
+
+  <div id="ownRows"></div>
+  <div class="actions"><button id="addRow" class="outline">+ Ещё этап</button></div>
+  <details class="review dossier">
+ <summary>Добавить ручную проверку и сравнение цен</summary>
+ <p class="note muted">Можно оставить этот раздел пустым. Для разбора внесите сведения из проверенных источников. Автоматического запроса в НСПД, на Авито или ЭТП здесь нет. Используйте публичные ссылки без личных данных.</p>
+ <div class="ownTop">
+  <label>Площадь лота, м²<input id="size" inputmode="decimal" placeholder="Например, 1 200"></label>
+  <label>Дата проверки по Москве<input type="date" id="checkday"></label>
+  <label>Вид использования<select id="kind"><option value="">Не указан</option><option>ИЖС</option><option>Садоводство</option><option>ЛПХ</option></select></label>
+  <label>Время сверки числа заявок, МСК<input type="time" id="bidtime"></label>
+  <label>Количество заявок на момент сверки<input type="text" inputmode="numeric" id="bidcount" placeholder="Пусто, если неизвестно"></label>
+  <label>Краткое название площадки<input type="text" maxlength="24" id="sourceName" placeholder="Например, МЭТС"></label>
+  <label>Источник сведений о границах<input type="url" id="geoUrl" placeholder="https://…" maxlength="500"></label>
+  <label>Источник данных об окружении<input type="url" id="areaUrl" placeholder="https://…" maxlength="500"></label>
+ </div>
+ <div class="ownTop lines">
+  <label>Что проверено по документам<textarea rows="3" maxlength="160" id="docNote" placeholder="Извещение, номер лота, предмет продажи, страницы договора и срок задатка"></textarea></label>
+  <label>Место и ограничения<textarea rows="3" maxlength="160" id="geoNote" placeholder="Фактический проезд, постройки, лес, состояние участка и ограничения"></textarea></label>
+ </div>
+ <label class="tick"><input id="confirmDocs" type="checkbox">Сверены право на весь участок, извещение, активность торгов, график, суммы и зачёт задатка</label>
+ <label class="tick"><input id="confirmGeo" type="checkbox">Контур и площадь сверены по номеру, изучены подъезд и окружение</label>
+ <label class="tick"><input id="confirmUse" type="checkbox">Проверены условия использования источников для этого разбора</label>
+ <h3>Три независимых предложения</h3>
+ <p class="note muted">Нужны разные участки в радиусе 3 км, площадью ±35% от лота. Дата объявления не старше 90 дней на дату проверки. Убираем повторные ссылки, сам лот и разброс цен за сотку более чем вдвое. Это правила предварительного отбора для пилота.</p>
+ <div id="comparableInputs"></div>
+ <p class="note muted">В отчёт попадут введённые ссылки, суммы и ваши замечания. Данные не сохраняются после закрытия вкладки. Для сохранения используйте «Печать / PDF».</p>
+</details>
+
+  <div class="actions"><button id="apply" class="solid">Рассчитать</button><span class="warntext" id="ownError" role="alert"></span></div>
+ </section>
+ <div id="calc">
+  <div id="info"></div>
+  <div class="grid">
+   <div>
+    <div id="result" aria-live="polite" aria-atomic="true"></div>
+    <section class="panel schedule"><div class="section-title"><h2>Этапы снижения</h2><small>Время МСК</small></div>
+     <p class="muted note" id="timeline"></p>
+     <div id="stages"></div>
+     <div id="scheduleFoot"></div>
+    </section>
+   </div>
+   <div>
+    <section class="panel settings"><h2>Ваши условия</h2>
+     <label>Лимит на покупку, ₽<input type="text" inputmode="numeric" id="budget" value="150 000" autocomplete="off"></label>
+     <label>Все дополнительные расходы, ₽<input type="text" inputmode="numeric" id="costs" value="20 000" autocomplete="off"></label>
+     <small>Учтите осмотр, оформление, расчистку, содержание, продажу и свои налоги. По умолчанию взят условный резерв.</small>
+     <fieldset><legend>Цена продажи относительно вложений</legend>
+     <div class="factor" id="factor"><button data-k="1.5" aria-pressed="false">1,5×</button><button data-k="2" aria-pressed="true">2×</button><button data-k="3" aria-pressed="false">3×</button></div></fieldset>
+     <div class="sep"></div>
+     <label>Ваша цена объявления, ₽<input type="text" inputmode="numeric" id="listing" placeholder="Необязательно" autocomplete="off"></label>
+     <small id="listingHint">Сценарий покупателя. Подтверждённой рыночной оценки нет.</small>
+     <label>Торг при продаже, %<input type="text" inputmode="decimal" id="discount" value="15" autocomplete="off"></label>
+     <div id="scenario"></div>
+     <div role="alert" class="warntext" id="invalid"></div>
+     <div class="actions spaced"><button class="link" id="reset">Сбросить условия</button><button id="pick" class="solid">Подобрать этап</button></div>
+    </section>
+    <div class="earlyPrint"><button class="outline" type="button" id="earlyPrint">Сохранить этот расчёт в PDF</button></div><details class="panel small"><summary>Как считаем цену</summary>
+    <p>Вложения равны цене покупки плюс все введённые расходы. Задаток входит в цену при зачёте. Покупатель проверяет условие зачёта в договоре.</p>
+    <p>Минимум для продажи равен вложениям, умноженным на выбранный коэффициент. Для 2× за 1 рубль вложений нужно выручить 2 рубля.</p>
+    <p>Если задать цену объявления, вычитаем торг, делим на коэффициент и вычитаем расходы. Ограничиваем результат бюджетом покупки. Без цены объявления учитываем только бюджет.</p>
+    <p>Минимальные суммы округляем вверх до рубля, расчётный лимит вниз. Расчёт не учитывает срок продажи и стоимость денег во времени. Завышенная ставка увеличит вложения.</p>
+    </details>
+   </div>
+  </div>
+  <div id="evidence"></div>
+ </div>
+ <section class="offer panel" id="pilot">
+  <div class="kicker">Идея будущего отчёта</div>
+  <div class="offergrid"><div>
+   <h2>Что могло бы войти в отчёт за 990 ₽</h2>
+   <p>Рассматриваем отдельный PDF с ручной проверкой одного участка. В нём можно сопоставить документы и этапы торгов, уточнить границы и подъезд, сравнить предложения поблизости и рассчитать предел покупки для вашей цели.</p>
+   <p>В обоих примерах показано, как отмечать расхождения и недостающие данные. Если границы или цены не подтверждены, одной скидки для вывода о выгоде недостаточно.</p>
+  </div>
+  <div class="offerPrice"><span>Ориентир за один лот</span><strong>990 ₽</strong><span>Идея для обсуждения</span></div></div>
+  <div class="demoNote"><b>Сейчас доступна только бесплатная демонстрация.</b> Заказы и оплата не принимаются. Калькулятор работает в браузере, введённые данные на сервер не отправляются.</div>
+  <div class="actions"><button type="button" class="solid" id="print">Печать / сохранить PDF</button><a href="#lotsAnchor" class="link">К примерам</a></div>
+  <p class="note" id="printHint">Чтобы сохранить бесплатный пример, откройте печать и выберите сохранение в PDF.</p>
+  <small>Калькулятор не выполняет запросы в НСПД или на площадки, не подаёт заявки и не даёт гарантий результата. Перед участием сверьте сведения с оригиналами документов. Представленные расчёты не являются юридическим заключением или официальной оценкой.</small>
+ </section>
+ <footer><span>Землемер &nbsp; / &nbsp; До задатка</span><span>Все даты и суммы в примерах приведены на дату сверки.</span></footer>
+</main>
+
+<div id="paper" class="paper"></div>
+<script id="data" type="application/json">{"zar":{"cad":"50:38:0040292:188","url":"https://m-ets.ru/250836-1","at":"20.12.2026 12:04","bids":0,"periods":[["08.12.2026 09:00","12.12.2026 09:00",281700.0,28170.0],["12.12.2026 09:00","16.12.2026 09:00",239445.0,23944.5],["16.12.2026 09:00","20.12.2026 09:00",197190.0,19719.0],["20.12.2026 09:00","24.12.2026 09:00",154935.0,15493.5],["24.12.2026 09:00","28.12.2026 09:00",112680.0,11268.0],["28.12.2026 09:00","01.01.2027 09:00",70425.0,7042.5],["01.01.2027 09:00","05.01.2027 09:00",40000.0,4000.0]],"idx":3},"khv":{"cad":"27:17:0315901:79","url":"https://torgi.cdtrf.ru/trades/393432","at":"20.12.2026 12:04","bids":0,"periods":[["16.11.2026 08:00","21.11.2026 08:00",402300.0,80460.0],["21.11.2026 08:00","26.11.2026 08:00",382185.0,76437.0],["26.11.2026 08:00","01.12.2026 08:00",362070.0,72414.0],["01.12.2026 08:00","06.12.2026 08:00",341955.0,68391.0],["06.12.2026 08:00","11.12.2026 08:00",321840.0,64368.0],["11.12.2026 08:00","16.12.2026 08:00",301725.0,60345.0],["16.12.2026 08:00","21.12.2026 08:00",281610.0,56322.0],["21.12.2026 08:00","26.12.2026 08:00",261495.0,52299.0],["26.12.2026 08:00","31.12.2026 08:00",241380.0,48276.0],["31.12.2026 08:00","05.01.2027 08:00",221265.0,44253.0],["05.01.2027 08:00","10.01.2027 08:00",201150.0,40230.0],["10.01.2027 08:00","15.01.2027 08:00",181035.0,36207.0],["15.01.2027 08:00","20.01.2027 08:00",160920.0,32184.0],["20.01.2027 08:00","25.01.2027 08:00",140805.0,28161.0],["25.01.2027 08:00","30.01.2027 08:00",120690.0,24138.0],["30.01.2027 08:00","04.02.2027 08:00",100575.0,20115.0],["04.02.2027 08:00","09.02.2027 08:00",80460.0,16092.0],["09.02.2027 08:00","14.02.2027 08:00",60345.0,12069.0],["14.02.2027 08:00","19.02.2027 08:00",40230.0,8046.0],["19.02.2027 08:00","24.02.2027 08:00",20115.0,4023.0]],"idx":6,"other":{"url":"https://torgiopen.ru/lot/19e8077f-5a15-4374-9982-fd84ac1f2d69"}}}</script>
+<script>'use strict';
+const byId=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'})[k]);
+const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+const n=v=>nf.format(v).replace(/^(\d)(\d{3})(?=,|$)/,'$1\xa0$2');
+const rub=v=>v==null?'не указан':n(v)+'\xa0₽';
+const fmtDay=s=>s.split(' ')[0];
+const toDate=s=>{let [d,t]=s.split(' ');return new Date(d.split('.').reverse().join('-')+'T'+t+':00+03:00')};
+const months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function human(s,year=true){
+ const [a,t]=s.split(' '),[d,m,y]=a.split('.');
+ return Number(d)+' '+months[Number(m)-1]+(year?' '+y:'')+(t?' · '+t:'')
+}
+const cadlink=cad=>'https://nspd.gov.ru/map?thematic=PKK&selectedCard='+encodeURIComponent('undefined,undefined,'+cad);
+const ext=(url,title)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a>';
+const raw=JSON.parse(byId('data').textContent);
+const cian='https://www.cian.ru/kupit-zemelniy-uchastok-moskovskaya-oblast-zaraysk-rodnik-3-011256325/';
+const far='https://www.farpost.ru/habarovskij-r-n/realty/land/uchastok-v-snt-planeta-rajon-p-gorkogo-139139976.html';
+const cases={
+ zar:{...raw.zar,title:'СНТ «Родник-3»',area:'12 соток',place:'Зарайск, Московская область',platform:'МЭТС',no:'250836-МЭТС-1',num:'01',address:'Участок 312 · Для садоводства',rate:10,faq:'https://m-ets.ru/faq',
+  status:'Сначала проверить границы и цены',
+  reason:'Цена перепродажи не подтверждена. Три найденных объявления различаются по условиям. Границы и подъезд требуют отдельной проверки.',
+  checked:'На МЭТС площадь 1 200 м², в назначении указано садоводство. Положение о продаже на стр. 5 задаёт задаток 10% от цены периода. По договору о задатке на стр. 2 он входит в оплату покупки.',
+  caution:'Задаток должен поступить до окончания приёма заявок своего периода. Уточните время зачисления с лицевого счёта на МЭТС.',
+  location:'По карте от ориентировочной точки до дороги около 35 м. В радиусе 250 м отмечено 57 строений. Это ориентиры по карте. Нужны фото с подъезда именно к участку 312 и проверка права проезда.',
+  market:'В выдаче Циана по СНТ нашлись три предложения по 12 соток. Прочитаны фрагменты поиска, актуальность отдельных карточек не подтверждена. Для оценки цены не использованы.',
+  comparison:[['Пример 1','Другой квартал','В объявлении другой кадастровый квартал. Электричество уже подключено.'],['Пример 2','Иные условия','По описанию межевания нет, электричество по границе. Нужна проверка на месте.'],['Пример 3','Участок с домом','В цену входят постройки. Стоимость земли отдельно не указана.']],
+  primary:[[cian,'Циан по СНТ'],['https://m-ets.ru/faq','Время МЭТС']],
+  checklist:['Сверить контур и границы по кадастровому номеру. Запросить актуальное подтверждение права, ограничений и предмета продажи.','Уточнить у СНТ проезд до участка 312, сезонные ограничения, подключение электричества и обязательные платежи.','Найти минимум три независимых свежих предложения без дома. Сопоставить площадь, границы, подъезд и коммуникации.']},
+ khv:{...raw.khv,title:'СНТ «Планета»',area:'6 соток',place:'Хабаровский район, Хабаровский край',platform:'ЦДТ',no:'393432',num:'02',address:'Участок 79 · Для садоводства',rate:20,faq:'https://torgi.cdtrf.ru/faq/',
+  status:'Сначала уточнить задаток',
+  reason:'У агрегатора приведена одна сумма задатка. ЦДТ рассчитывает её для каждого этапа. Сверьте нужный период и предмет договора с организатором.',
+  checked:'В карточке ЦДТ задаток равен 20% от цены конкретного периода. У агрегатора показано 80 460 ₽. Эта сумма соответствует 20% стартовой цены лота 402 300 ₽.',
+  caution:'В разделе оплаты ЦДТ упомянута уступка прав требований, хотя описание относится к участку. Уточните предмет договора, порядок зачёта, срок и сумму задатка у организатора письменно.',
+  location:'По карте от ориентировочной точки до дороги около 20 м. В радиусе 250 м отмечено 132 строения. Близость дороги не подтверждает въезд. Запросите фото границ участка 79 и проверьте сезонный доступ.',
+  market:'На FarPost найден тот же участок. Повторное объявление не подтверждает цену стороннего покупателя. Состав имущества в архиве сделок может отличаться.',
+  comparison:[['Повтор','Дубликат на FarPost','У объявления тот же номер 27:17:0315901:79. Исключено из сопоставления.'],['Разброс','Состав имущества','По архиву нельзя надёжно отделить цену пустой земли от продаж со строениями.'],['Сделки','Мало наблюдений','Узкая выборка за III квартал 2026 не даёт достаточного числа сопоставимых продаж.']],
+  primary:[[raw.khv.other.url,'Торги.Открыто (torgiopen.ru) · 20.12.2026'],[far,'FarPost'],['https://rosreestr.gov.ru/data-sets/','Росреестр'],['https://torgi.cdtrf.ru/faq/','Время ЦДТ']],
+  checklist:['Получить подтверждение суммы и срока задатка для своего периода. Сопоставить извещение, проект договора и описание участка.','Проверить границы, право, наличие ограничений и подъезд. Площадь 600 м² взята из карточки агрегатора и требует сверки.','Исключить объявления о самом лоте. Найти минимум три свежих участка без строений, сопоставимых по площади и коммуникациям.']},
+ own:null
+};
+const verifyCad=c=>/^\d{2}:\d{2}:\d{6,7}:\d{1,9}$/.test(c);
+function num(s,decimals=false,limit=1e9) {
+ const z=String(s).replace(/[\s\u202f\xa0]/g,'').replace(',','.');
+ if(!(decimals?/^\d{1,10}(?:\.\d{1,2})?$/:/^\d{1,10}$/).test(z))return null;
+ const x=Number(z);return Number.isFinite(x)&&x>=0&&x<=limit?x:null
+}
+function calculate(d,p){
+ const {budget,costs,k,listing,discount}=p;
+ const net=listing==null?null:Math.floor(listing*(10000-Math.round(discount*100))/100)/100;
+ const rawCap=net==null?null:Math.floor((Math.round(net*100)-Math.round(costs*100)*k)/(100*k));
+ const cap=rawCap==null?budget:Math.min(budget,rawCap);
+ const denial=cap<=0;
+ const plan=d.periods.map(([start,end,price,dep],i)=>{
+    const cents=Math.round(price*100)+costs*100;
+    const minSale=Math.ceil((cents*k)/100);
+    const needed=Math.ceil(minSale*10000/(10000-Math.round(discount*100)));
+    return {i,start,end,price,dep,total:cents/100,minSale,needed,under:price<=budget,fits:!denial && price<=cap && i>=d.idx}
+ });
+ const first=plan.find(a=>a.fits)||null;
+ const byBudget=plan.find(a=>a.under&&a.i>=d.idx)||null;
+ return {net,rawCap,cap,denial,plan,first,byBudget}
+}
+function validInputs(){
+ let budget=num(byId('budget').value),costs=num(byId('costs').value);
+ let listing=byId('listing').value.trim()?num(byId('listing').value):null;
+ let discount=num(byId('discount').value,true,99);
+ let message=!budget?'Введите бюджет от 1 до 1 000 000 000 ₽.':costs==null?'Введите расходы целым числом от 0 до 1 000 000 000 ₽.':byId('listing').value.trim()&&!listing?'Укажите положительную цену в рублях или очистите поле.':discount==null?'Допустимый торг от 0 до 99% с точностью до сотых.':'';
+ byId('invalid').textContent=message;
+ return message?null:{budget,costs,listing,discount,k:state.k};
+}
+
+const mskDate=()=>new Date(Date.now()+3*3600000).toISOString().slice(0,10);
+function initReview(){
+ byId('checkday').max=mskDate();
+ set('comparableInputs',Array.from({length:3},(_,i)=>
+  '<div class="adFields"><strong>Предложение 0'+(i+1)+'</strong>'+
+  '<label class="span2">Публичная ссылка на объявление<input type="url" maxlength="500" data-attr="url" placeholder="https://…"></label>'+
+  '<label class="span2">Кадастровый номер аналога<input maxlength="24" data-attr="cad" placeholder="00:00:0000000:00"></label>'+
+  '<label>Площадь, м²<input inputmode="decimal" data-attr="size"></label><label>Цена, ₽<input inputmode="numeric" data-attr="price"></label>'+
+  '<label>До лота, м<input inputmode="numeric" data-attr="meters"></label><label>Дата объявления<input type="date" max="'+mskDate()+'" data-attr="day"></label>'+
+  '<label class="tick"><input type="checkbox" data-attr="checked">Предложение активно, без дома, назначение и условия сопоставимы. Объект не повторяется.</label></div>'
+ ).join(''))
+}
+function value(id){return byId(id).value.trim()}
+function clearReview(){
+ for(const el of document.querySelectorAll('.dossier input,.dossier textarea,.dossier select')){
+  if(el.type==='checkbox')el.checked=false;
+  else el.value=''
+ }
+ byId('confirmUse').checked=false;byId('confirmDocs').checked=false;byId('confirmGeo').checked=false;
+ document.querySelector('.dossier').open=false;
+}
+function publicURL(s){
+ if(!s)return '';
+ try{
+  const u=new URL(s);
+  if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.')||u.hostname.length>75||u.href.length>500||/\s/.test(s)||/(token|password|session|signature|secret|access_key)=/i.test(u.search))return '';
+  return u.href
+ }catch{return ''}
+}
+function urlKey(s){
+ if(!s)return '';
+ const u=new URL(s),host=u.hostname.toLowerCase().replace(/^(www|m)\./,'');
+ const path=u.pathname.toLowerCase().replace(/\/+$/,'');
+ let hit;
+ if(/(^|\.)avito\.ru$/.test(host)&&(hit=path.match(/_(\d{6,})$/)))return 'avito/'+hit[1];
+ if(/(^|\.)cian\.ru$/.test(host)&&(hit=path.match(/\/(\d{6,})$/)))return 'cian/'+hit[1];
+ return host+path
+}
+function cadKey(c){return verifyCad(c)?c.split(':').map(Number).join(':'):''}
+function classifyAd(a,base,seen,urls){
+ const res={valid:false,title:'Не заполнено',desc:'Укажите кадастровый номер, ссылку, цену, площадь, расстояние и дату.',price:null};
+ const warn=(text,desc)=>({...res,title:text,desc});
+ const id=cadKey(a.cad),url=publicURL(a.url),key=urlKey(url);
+ if(!id||!url)return res;
+ if(id===cadKey(base.cad)||key===urlKey(base.url))return warn('Сам лот','Исключён из сравнения с самим собой.');
+ if(seen.has(id)||urls.has(key))return warn('Повтор','Этот номер или ссылка уже учтены. Нужен другой объект.');
+ if(!a.checked)return warn('Нет сверки','Проверьте актуальность, разрешённое использование, отсутствие дома и повтора.');
+ const area=num(a.size,true),price=num(a.price),meters=num(a.meters);
+ if(!area||!price||meters==null||!a.day||!base.day||!base.size||!base.kind)return res;
+ const age=(Date.parse(base.day)-Date.parse(a.day))/86400000;
+ if(!Number.isFinite(age)||age<0||age>90)return warn('Дата вне периода','Нужно активное предложение не старше 90 дней на дату сверки.');
+ if(meters>3000)return warn('Далеко','Для этого сравнения подходят участки в пределах 3 км.');
+ if(Math.round(area*100)*100<Math.round(base.size*100)*65||Math.round(area*100)*100>Math.round(base.size*100)*135)return warn('Площадь отличается','Разница с площадью лота превышает 35%.');
+ const unit=price*100/area;
+ seen.add(id);urls.add(key);
+ return {valid:true,price,unit,area,url,title:n(Math.round(unit))+' ₽/сот.',desc:a.cad+' · '+n(area)+' м² · '+n(meters)+' м · '+a.day.split('-').reverse().join('.')+'.'}
+}
+function reviewOwn(d){
+ const els=Array.from(document.querySelectorAll('.dossier input,.dossier textarea,.dossier select'));
+ if(!els.some(el=>el.type==='checkbox'?el.checked:el.value.trim()))return d;
+ const day=value('checkday'),size=num(value('size'),true),kind=value('kind');
+ if(day&&(day>mskDate()||day<'2000-01-01'))throw Error('Проверьте дату ручной сверки. Она не может быть в будущем.');
+ if(value('size')&&!size)throw Error('Укажите положительную площадь участка в квадратных метрах.');
+ const geo=publicURL(value('geoUrl')),road=publicURL(value('areaUrl'));
+ if((value('geoUrl')&&!geo)||(value('areaUrl')&&!road))throw Error('Для сведений о границах и окружении используйте публичные ссылки https.');
+ const when=value('bidtime');
+ if(when&&day&&new Date(day+'T'+when+':00+03:00')>new Date())throw Error('Время сверки заявок не может быть в будущем.');
+ const bids=value('bidcount')?num(value('bidcount'),false,1e6):null;
+ if(value('bidcount')&&(bids==null||!day||!when||!d.url))throw Error('Для числа заявок нужны ссылка на ЭТП, целое число, дата и время сверки. При отсутствии сведений оставьте поле пустым.');
+ const docNote=value('docNote'),geoNote=value('geoNote');
+ const docs=Boolean(day&&d.url&&docNote&&byId('confirmDocs').checked&&d.periods.every(t=>t[3]!==null));
+ const location=Boolean(day&&size&&kind&&geo&&road&&geoNote&&byId('confirmGeo').checked);
+ const permitted=byId('confirmUse').checked;
+ const seen=new Set(),urls=new Set();
+ const ads=Array.from(document.querySelectorAll('.adFields'),(el,i)=>{
+   let a=Object.fromEntries(Array.from(el.querySelectorAll('[data-attr]'),x=>[x.dataset.attr,x.type==='checkbox'?x.checked:x.value.trim()]));
+   return classifyAd(a,{...d,size,kind,day},seen,urls)
+ });
+ const valid=ads.filter(a=>a.valid).sort((a,b)=>a.unit-b.unit);
+ const wide=valid.length===3&&valid[2].unit>2*valid[0].unit;
+ const modelled=valid.length===3&&!wide?Math.floor(valid[1].price*size/valid[1].area):null;
+ const ref=modelled&&modelled<=1e9?modelled:null;
+ const fresh=day&&day===mskDate();
+ const gaps=[];
+ if(!fresh)gaps.push('свежая дата сверки');
+ if(!docs)gaps.push('условия торгов и задаток');
+ if(!location)gaps.push('границы и подъезд');
+ if(!ref)gaps.push(wide?'более однородные цены':'три независимых аналога');
+ if(!permitted)gaps.push('условия использования данных');
+ const checkedDay=day?day.split('-').reverse().join('.')+(when?' '+when+' МСК':''):'дата не указана';
+ if(value('sourceName')&&/^[а-яёА-ЯЁa-zA-Z0-9 .-]{2,24}$/.test(value('sourceName')))d.platform=value('sourceName');
+ d.manualDay=checkedDay;d.bids=bids;d.locationOK=location;d.docsOK=docs;d.gaps=gaps;
+ d.title='Свой участок';d.area=size?n(size/100)+' сот.':d.cad;d.place=kind||'Использование не указано';d.address='Проверка вручную';
+ d.status=gaps.length?'Есть пробелы в проверке':'Сведения внесены вручную';
+ d.reason=gaps.length?'Нужны дополнительные сведения — '+gaps.join(', ')+'. Завершите сверку до передачи результата.':'Автор отметил все пункты проверки. Ссылки и выводы требуют итогового просмотра. Продажа по расчётной цене не гарантирована.';
+ d.checked=docNote||'Документы не описаны. Запросите актуальные условия у организатора.';
+ d.caution=docs?'Сверка отмечена автором. Подтвердите приём заявок перед участием.':'Условия задатка не подтверждены. В расчёте предполагается зачёт в цену.';
+ d.location=geoNote||'Местоположение и проезд не проверены.';
+ d.geoHeading=location?'Границы и подъезд по данным автора':'Границы или проезд не подтверждены';
+ d.market=ref&&gaps.length===0?'Медиана цен предложений за сотку — '+rub(Math.round(valid[1].unit))+'. На площадь лота получается '+rub(ref)+' до торга. Это цены объявлений, фактические сделки неизвестны.':wide?'Разброс цен за сотку больше чем в два раза. Ориентир не рассчитан.':'Подходящих предложений — '+valid.length+' из 3. Ориентир не рассчитан до завершения всех проверок.';
+ d.comparison=ads.map(x=>[x.price?rub(x.price):'Исключено',x.title,x.desc]);
+ d.primary=[];
+ if(geo&&geo!==cadlink(d.cad))d.primary.push([geo,'Границы']);
+ if(road)d.primary.push([road,'Окружение']);
+ ads.forEach((v,i)=>{if(v.valid)d.primary.push([v.url,'Аналог '+(i+1)])});
+ d.reference=gaps.length===0?ref:null;
+ d.checklist=['Уточнить статус и сроки, сопоставить документы и реквизиты с ЭТП.','Подтвердить проезд, право, ограничения и расходы на месте.','Убедиться, что объявления актуальны. Для отбора использованы радиус 3 км, площадь ±35% и срок 90 дней.'];
+ return d
+}
+
+const compositeDate=String.raw`(\d{2}\.\d{2}\.\d{4}|\d{2}\.\d{2}\.\d{2})[ \t]+(\d{2}:\d{2})(?::00)?`;
+function isoDate(raw){
+ const regex=new RegExp('^'+compositeDate+'$');
+ const match=raw.match(regex);
+ if(!match)throw Error('Нужны дата и время с точностью до минуты.');
+ const [,a,time]=match,[day,month,y]=a.split('.');
+ const year=y.length===2?'20'+y:y;
+ const value=year+'-'+month+'-'+day+'T'+time;
+ const x=new Date(value+'Z');
+ if(!Number.isFinite(x.getTime())||x.toISOString().slice(0,16)!==value||year<'2000'||year>'2100')throw Error('Недопустимая дата или время.');
+ return value
+}
+function parseBulk(blob,mode,rateText=''){
+ let arr=String(blob).replace(/[\u00a0\u202f]/g,' ').replace(/\r/g,'').trim().split('\n').map(l=>l.trim()).filter(Boolean);
+ if(!arr.length||arr.length>20)throw Error('Вставьте от 1 до 20 строк, без заголовков.');
+ const rate=rateText?num(rateText,true,100):null;
+ if(mode==='cdt'&&rateText&&rate==null)throw Error('Процент задатка должен быть от 0 до 100. Если неизвестен, оставьте поле пустым.');
+ let lastNumber=null;
+ const money=s=>{
+  const z=s.trim().replace(/\s*₽$/,'').trim();
+  if(!/^(?:\d{1,3}(?: \d{3})+|\d+)(?:[.,]\d{1,2})?$/.test(z))return null;
+  return num(z,true)
+ };
+ let rows=[];
+ for(const [index,line] of arr.entries()){
+  try{
+   let start,stop,price,dep=null,number=null;
+   if(mode==='plain'){
+    const vals=line.split(/[;\t]/).map(s=>s.trim());
+    if(vals.length!==4)throw Error('Нужны четыре столбца через табуляцию или точку с запятой.');
+    start=isoDate(vals[0]);stop=isoDate(vals[1]);price=money(vals[2]);dep=money(vals[3]);
+    if(dep==null)throw Error('Проверьте сумму задатка.');
+   }else if(mode==='mets'||mode==='cdt'){
+    const dates=Array.from(line.matchAll(new RegExp(compositeDate,'g')));
+    if(dates.length!==2&&!(mode==='mets'&&dates.length===4))throw Error('Не найдена пара дат этапа.');
+    const lead=line.slice(0,dates[0].index).replace(/начало периода/i,'').trim();
+    if(!/^\d{1,3}$/.test(lead)||!Number(lead))throw Error('Ожидается номер этапа в начале строки.');
+    number=Number(lead);
+    if(lastNumber!==null&&number!==lastNumber+1)throw Error('Номера этапов должны идти подряд.');
+    lastNumber=number;
+    const datesISO=dates.map(m=>isoDate(m[0]));
+    if(dates.length===4&&(datesISO[0]!==datesISO[1]||datesISO[2]!==datesISO[3]))throw Error('Даты из двух представлений расходятся.');
+    start=datesISO[0];stop=datesISO.at(-1);
+    for(let i=1;i<dates.length;i++){
+     const mid=line.slice(dates[i-1].index+dates[i-1][0].length,dates[i].index).trim();
+     if(mid&&!(mode==='cdt'&&/^конец периода$/i.test(mid)))throw Error('Посторонние данные между датами.');
+    }
+    const last=dates.at(-1),tail=line.slice(last.index+last[0].length).trim();
+    if(mode==='mets'){
+     let vals=tail.split(/\t+/);
+     if(vals.length===1){
+      let m=tail.match(/^([\d ]+[,\.]\d{2})\s+([\d ]+[,\.]\d{2})$/);
+      if(m)vals=[m[1],m[2]]
+     }
+     if(vals.length!==2)throw Error('Ожидаются два столбца после дат. Скопируйте цену и задаток с копейками.');
+     price=money(vals[0]);dep=money(vals[1]);
+     if(dep==null)throw Error('Не удалось прочитать задаток.');
+    }else{
+     let m=tail.match(/^(?:цена лота\s*)?([\d ,.]+?)(?:\s*₽\s*|\t+|\s+количество заявок\s+)(?:количество заявок\s+)?(\d+|[-—])$/i);
+     if(!m)throw Error('Проверьте цену и последний столбец ЦДТ. Нужен разделитель ₽ или табуляция.');
+     price=money(m[1]);
+     if(rate!=null&&price)dep=Math.round(Math.round(price*100)*Math.round(rate*100)/10000)/100;
+    }
+   }else throw Error('Формат не распознан.');
+   if(!price||dep>price)throw Error('Проверьте цену и размер задатка.');
+   if(start>=stop||rows.length&&start<rows.at(-1).stop)throw Error('Периоды пересекаются или расположены в неверном порядке.');
+   if(rows.length&&rows.at(-1).price<price)throw Error('Цена растёт. Проверьте вид торгов.');
+   rows.push({start,stop,price,dep,number})
+  }catch(e){throw Error('Строка '+(index+1)+'. '+e.message)}
+ }
+ return rows
+}
+let parsedRows=[];
+function clearParsed(){
+ parsedRows=[];set('bulkInfo','');byId('importBulk').hidden=true
+}
+function clearBulk(){
+ clearParsed();byId('bulk').value='';byId('depRate').value=''
+}
+function bulkMode(){
+ clearParsed();byId('depRate').value='';
+ const type=byId('scheduleType').value;
+ byId('depRateLabel').hidden=type!=='cdt';
+ const hints={
+  'plain':['В каждой строке укажите начало, конец, цену, задаток. Разделитель — табуляция или точка с запятой. Время МСК.','24.12.2026 09:00;28.12.2026 09:00;112680;11268'],
+  'mets':['В каждой строке нужны номер, две даты с временем, цена и сумма задатка. Время МСК.','5  24.12.2026 09:00  28.12.2026 09:00  112 680,00  11 268,00'],
+  'cdt':['Последний столбец ЦДТ показывает заявки. Задаток рассчитаем только при вводе процента от цены этапа. Если он зависит от начальной цены всех торгов, оставьте процент пустым и внесите суммы вручную.','14  20.01.2027 08:00:00  25.01.2027 08:00:00  140 805,00 ₽  0']};
+ byId('impNote').textContent=hints[type][0];byId('bulk').placeholder=hints[type][1];
+}
+function initImport(){
+ const x=byId('bulk');byId('etp').addEventListener('input',clearParsed);
+ for(const id of ['bulk','depRate','scheduleType'])byId(id).addEventListener('input',e=>{e.stopPropagation();clearParsed()});
+ byId('scheduleType').addEventListener('change',bulkMode);
+ byId('cancelBulk').addEventListener('click',clearBulk);
+ byId('analyzeBulk').addEventListener('click',()=>{
+  clearParsed();
+  try{
+   const kind=byId('scheduleType').value;
+   const source=publicURL(value('etp'));
+   const site=source?new URL(source).hostname:'';
+   if((/(?:^|\.)cdtrf\.ru$/.test(site)&&kind==='mets')||(/(?:^|\.)m-ets\.ru$/.test(site)&&kind==='cdt'))throw Error('Выбранный формат не соответствует ссылке ЭТП. Проверьте площадку.');
+   parsedRows=parseBulk(x.value,kind,value('depRate'));
+   const fields=parsedRows.map(a=>'<tr><td>'+a.start.replace('T',' ')+'</td><td>'+a.stop.replace('T',' ')+'</td><td>'+rub(a.price)+'</td><td>'+rub(a.dep)+'</td></tr>').join('');
+   byId('bulkInfo').innerHTML='<p class="note">Распознано этапов — '+parsedRows.length+'. Сначала проверьте суммы и даты. Перенос заменит все строки графика ниже.</p><div class="tableClip"><table><thead><tr><th>От</th><th>До</th><th>Цена</th><th>Задаток</th></tr></thead><tbody>'+fields+'</tbody></table></div>';
+   byId('importBulk').hidden=false
+  }catch(e){set('bulkInfo','<div class="warntext">'+esc(e.message)+'</div>')}
+ });
+ byId('importBulk').addEventListener('click',()=>{
+  if(!parsedRows.length)return;
+  if(Array.from(byId('ownRows').querySelectorAll('input')).some(el=>el.value)&&!confirm('Заменить введённый график проверенными строками?'))return;
+  dirty();set('ownRows','');
+  for(const a of parsedRows){
+   addLine();const inputs=byId('ownRows').lastElementChild.querySelectorAll('input');
+   [a.start,a.stop,a.price,a.dep??''].forEach((v,i)=>inputs[i].value=v)
+  }
+  clearBulk();document.querySelector('.bulk').open=false;
+  byId('confirmDocs').checked=false;byId('bidcount').value='';byId('bidtime').value='';
+  byId('ownRows').scrollIntoView({block:'start'})
+ });
+ bulkMode()
+}
+
+const state={id:'zar',k:2,idx:null,all:false,ready:false};
+const isCustom=()=>state.id==='own';
+const active=()=>cases[state.id];
+const set=(key,html)=>{byId(key).innerHTML=html};
+function info(d){
+ const archived=d.at&&d.at.slice(0,10).split('.').reverse().join('-')!==mskDate();
+ const stamp=d.at?(archived?'Архивный пример · ':'')+d.platform+' · '+d.at+' МСК':d.manualDay?'Сверка автора · '+d.manualDay:'Данные пользователя';
+ const call=d.bids==null?'Количество заявок неизвестно':'Заявок на момент сверки — '+d.bids;
+ return '<div class="lotInfo"><div><h2>'+esc(d.title)+' <span class="muted">/</span> '+esc(d.area)+'</h2><p>'+esc(d.place)+' · '+esc(d.address)+'</p><p class="sm"><b>'+stamp+'</b> · '+call+'.</p></div><div class="linkset">'+ext(cadlink(d.cad),d.cad+' · НСПД')+(d.url?ext(d.url,d.platform+' '+d.no):'')+'</div></div>';
+}
+const provenance=d=>d.at?'Данные зафиксированы '+d.at+' МСК. Цены действуют, только если торги продолжаются.':'Периоды введены вручную. Полнота и актуальность не проверены.';
+const entryLabel=p=>p.listing?'по вашим условиям':'по бюджету';
+const limits=(q,p)=>!q.first?(!q.byBudget?'Ни один этап не укладывается в бюджет.':'При выбранной цене продажи ни один из этих этапов не даёт нужного результата.'):p.listing?'Первый этап по вашему сценарию':'Первый этап в бюджете';
+function mapCredits(d){
+ if(!d.at)return '';
+ return '<span class="credits">Окружение на 16.12.2026 · '+ext('https://openfreemap.org/','OpenFreeMap')+' '+ext('https://openmaptiles.org/','© OpenMapTiles')+' · Данные '+ext('https://www.openstreetmap.org/copyright','© OpenStreetMap')+' '+ext('https://opendatacommons.org/licenses/odbl/1-0/','ODbL')+'</span>'
+}
+function sourceLinks(d){
+ let a=[[cadlink(d.cad),'Карта НСПД']];
+ if(d.url)a.unshift([d.url,d.platform+' '+d.no]);
+ a.push(...d.primary);
+ return a.map(x=>ext(x[0],x[1])).join(' ');
+}
+function currencyField(title,number,small=''){
+ return '<div><dt>'+title+'</dt><dd>'+rub(number)+'</dd>'+(small?'<small>'+small+'</small>':'')+'</div>';
+}
+function scenario(q,p){
+ if(!p.listing)return '<div class="subtle">Учитываем лимит покупки. Введите цену объявления, чтобы дополнительно ограничить ставку с учётом цели.</div>';
+ return '<div class="summary"><span>После торга <b>'+rub(q.net)+'</b></span><span>Предел покупки <b>'+(q.cap>0?rub(q.cap):'нет цены')+'</b></span></div><p class="note">'+(q.rawCap>p.budget?'Предел ограничен вашим бюджетом.':q.cap<=0?'Цена после торга не покрывает заданную цель даже при минимальном бюджете.':'Предел рассчитан по вашим вводным. Рыночную стоимость нужно подтвердить отдельно.')+'</p>';
+}
+function labelStatus(t,q,p) {
+ if(!t)return 'Этапы отсутствуют';
+ if(!t.under)return 'Выше бюджета на '+rub(t.price-p.budget);
+ if(!t.fits)return 'Выше расчётного предела';
+ if(p.listing)return 'Укладывается в сценарий';
+ return 'Укладывается в бюджет';
+}
+function renderResult(d,p,q,t){
+ let pinned=state.idx!=null&&q.first?.i!==t.i;
+ let heading=pinned?'Выбранный этап':q.first?limits(q,p):'Ближайший по цене этап для сравнения';
+ let s='<div class="miniRisk"><span>!</span><a href="#evidence">'+esc(d.status)+'</a></div><section class="summaryBox"><div class="headRow"><div class="kicker">'+heading+'</div><span class="pill '+(t.fits?'ok':'no')+'">'+labelStatus(t,q,p)+'</span></div>';
+ if(!q.first)s+='<div class="limitwarn">'+limits(q,p)+'</div>';
+ s+='<div class="heroSum">'+rub(t.price)+'</div><p class="when">'+human(t.start)+' МСК</p><p class="until">до '+human(t.end)+' МСК · этап '+(t.i+1)+'</p>';
+ s+='<dl class="facts">'+currencyField('Задаток',t.dep,d.rate?d.rate+'% от цены этапа':'из извещения')+currencyField('Всего вложений',t.total,'с учётом расходов')+currencyField('Продажа для '+n(p.k)+'×',t.minSale,'после торга')+currencyField('Цена в объявлении',t.needed,'при торге '+n(p.discount)+'%')+'</dl></section>';
+ if(p.listing){
+  let delta=Math.round((q.net-t.minSale)*100)/100;
+  s+='<div class="callout '+(delta<0?'amber':'')+'"><b>После торга '+rub(q.net)+'.</b> '+(delta<0?'До цели '+n(p.k)+'× не хватает '+rub(-delta)+'.':delta===0?'Это ровно заданная цель.':'Выше требуемой выручки на '+rub(delta)+'.')+' Это расчёт по введённой цене, без оценки вероятности продажи.</div>';
+ }
+ if(!p.listing)s+='<div class="callout"><b>Цена будущей продажи не подтверждена.</b> Для цели '+n(p.k)+'× потребуется выручить не менее '+rub(t.minSale)+'.'+(state.id==='zar'?' <button class="link" id="stress">Проверить сценарий с объявлением за 300 000 ₽</button>':'')+'</div>';
+ if(d.reference)s+='<div class="statusLine"><p>'+esc(d.market)+'</p><button class="link" id="applyReference">Использовать '+rub(d.reference)+' как сценарий объявления</button></div>';
+ if(pinned&&q.first)s+='<button class="link return" id="goFirst">К первому этапу '+entryLabel(p)+' · '+rub(q.first.price)+'</button>';
+ return s;
+}
+function buildTable(d,p,q,t){
+ let all=q.plan.slice(d.idx),has=all.length>6;
+ let seq=all;
+ if(has&&!state.all){
+  const features=new Set([d.idx,t.i,t.i-1,t.i+1,q.first?.i,q.byBudget?.i,all.at(-1).i]);
+  seq=all.filter(a=>features.has(a.i));
+ }
+ let h='<table><thead><tr><th>Начало</th><th>Цена</th><th>Задаток</th><th>Продажа '+n(p.k)+'×</th></tr></thead><tbody>';
+ let prev=null;
+ for(let a of seq){
+  if(prev!=null&&a.i-prev>1)h+='<tr class="elision"><td colspan="4">Пропущено этапов в таблице · '+(a.i-prev-1)+'</td></tr>';
+  const badge=a.i===q.first?.i?'Первый по условиям':a.i===q.byBudget?.i?'Первый в бюджете':a.i===d.idx&&d.at?'На дату сверки':'';
+  h+='<tr class="'+(a.i===t.i?'focus ':'')+(a.fits?'fit':'')+'" data-index="'+a.i+'"><td><button class="date" data-select="'+a.i+'" aria-pressed="'+(a.i===t.i)+'" aria-label="Выбрать этап '+(a.i+1)+' от '+a.start+'">'+fmtDay(a.start)+'</button><small>'+a.start.slice(11)+'</small></td><td><strong>'+rub(a.price)+'</strong>'+(badge?'<small>'+badge+'</small>':'')+'</td><td>'+rub(a.dep)+'</td><td>'+rub(a.minSale)+'</td></tr>';
+  prev=a.i;
+ }
+ h+='</tbody></table>';
+ if(has)h+='<button type="button" class="link more" id="showAll">'+(state.all?'Свернуть таблицу':(d.at?'Все этапы от даты сверки · ':'Все введённые будущие этапы · ')+all.length)+'</button>';
+ return h;
+}
+function proof(d,p,q,t){
+ const action=d.at?'По данным на дату сверки':'По вашим данным';
+ return '<section class="evi"><div class="section-title"><h2>Что проверить до задатка</h2><span class="muted sm">'+action+'</span></div>'+
+ '<div class="alert"><div class="badge">!</div><div><h3>'+esc(d.status)+'</h3><p>'+esc(d.reason)+'</p></div></div>'+
+ '<div class="twocol"><article class="panel"><div class="kicker">Условия торгов</div><h3>'+esc(d.platform)+' · '+esc(d.no)+'</h3><p>'+esc(d.checked)+'</p><p>'+esc(d.caution)+'</p></article>'+
+ '<article class="panel"><div class="kicker">Местоположение</div><h3>'+esc(d.geoHeading||'Границы не подтверждены')+'</h3><p>'+esc(d.location)+'</p><p>'+ext(cadlink(d.cad),'Открыть НСПД по номеру '+d.cad)+'</p><p class="note muted">Если карта не откроет карточку, вставьте кадастровый номер в поиск НСПД. Сама ссылка не подтверждает границы.</p></article></div>'+
+ '<article class="panel compar"><div class="kicker">Рыночная проверка</div><h3>'+esc(d.reference?'Ориентир по трём объявлениям':'Ликвидность пока не подтверждена')+'</h3><p>'+esc(d.market)+'</p>'+
+ d.comparison.map(([price,reason,description])=>'<div class="comparison"><b>'+esc(price)+'</b><strong>'+esc(reason)+'</strong><span>'+esc(description)+'</span></div>').join('')+
+ '<div class="sourceLine">'+sourceLinks(d)+'</div>'+mapCredits(d)+'</article>'+
+ '<article class="panel todo"><h3>Перед участием</h3><ol>'+d.checklist.map((i,idx)=>'<li><span>0'+(idx+1)+'</span>'+esc(i)+'</li>').join('')+'</ol><p class="note muted">Перепроверьте приём заявок на самой площадке. Число заявок может измениться. Торги могут завершиться до выбранного периода. Расчёт не гарантирует победу или перепродажу.</p></article></section>';
+}
+function clearReport(){
+ state.ready=false;
+ for(const id of ['result','stages','scheduleFoot','evidence','paper','scenario','timeline'])set(id,'');
+ byId('print').disabled=byId('earlyPrint').disabled=true;byId('printHint').textContent='Выберите пример или заполните расчёт своего участка.';byId('pick').disabled=true;
+
+}
+function render(){
+ const d=active();
+
+ byId('custom').hidden=!isCustom();
+ byId('calc').hidden=!d;
+ if(!d){clearReport();return}
+ set('info',info(d));
+ const p=validInputs();
+ if(!p){
+  clearReport();set('result','<div class="alert">Проверьте введённые суммы и процент торга. Расчёт приостановлен.</div>');return
+ }
+ const q=calculate(d,p);
+ let t=(state.idx==null?null:q.plan[state.idx])||q.first||q.plan.at(-1);
+ state.ready=true;byId('print').disabled=byId('earlyPrint').disabled=byId('pick').disabled=false;byId('printHint').textContent='Для бесплатного PDF откройте печать и выберите сохранение в PDF.';
+ set('scenario',scenario(q,p));
+ set('result',renderResult(d,p,q,t));
+ set('stages',buildTable(d,p,q,t));
+ set('timeline','Выберите строку для пересчёта. '+provenance(d));
+ set('scheduleFoot','<div class="footnote">За основу взята минимальная цена этапа. '+(d.at?'По условиям этих торгов преимущество получает более высокая цена, при равенстве важна очерёдность подачи.':'Проверьте критерии определения победителя в извещении.')+'</div>');
+ set('evidence',proof(d,p,q,t));set('paper',report(d,p,q,t));
+ document.title='Землемер • Бесплатный расчёт до задатка';
+}
+
+function report(d,p,q,t){
+ const status=d.at?'Образец · '+d.at+' МСК':d.manualDay?'По данным автора · '+d.manualDay:'Ручной расчёт · без сверки с ЭТП';
+ const top=(part,topic)=>'<div class="ptop"><strong><span>◩</span> Землемер</strong><span>'+topic+'</span><b>0'+part+' / 02</b></div>';
+ const footer='<div class="pfoot"><span>До задатка &nbsp; / &nbsp; '+esc(d.cad)+'</span><span>'+status+'</span></div>';
+ const money=(label,price,notes)=>'<div class="pcell"><span>'+label+'</span><strong>'+rub(price)+'</strong><small>'+notes+'</small></div>';
+ let list=q.plan.slice(d.idx);
+ if(list.length>5){
+  const show=new Set();for(const i of [t.i,q.first?.i,q.byBudget?.i,t.i+1,t.i-1,t.i+2,d.idx,list.at(-1).i]){if(i!=null&&i>=d.idx&&i<q.plan.length&&show.size<5)show.add(i)}
+  list=list.filter(x=>show.has(x.i));
+ }
+ const chosen=state.idx!=null&&t.i!==q.first?.i?'Выбранный период':q.first?limits(q,p):'Сравнение с последним периодом';
+ const highlight=!q.first?limits(q,p):t.i!==q.first.i?'Первый подходящий период с '+q.first.start+' МСК по цене '+rub(q.first.price)+'.':p.listing?'Расчётный предел покупки '+rub(q.cap)+'. Вводные о продаже нужно проверить.':'Рыночная цена пока не подтверждена. Проверьте риски на второй странице.';
+ let table='<table><thead><tr><th>Этап</th><th>Начало, МСК</th><th>Цена лота</th><th>Задаток</th><th>Выручка для '+n(p.k)+'×</th></tr></thead><tbody>';
+ for(let a of list)table+='<tr class="'+(a.i===t.i?'focus':'')+'"><td>'+(a.i+1)+'</td><td>'+a.start+'</td><td>'+rub(a.price)+'</td><td>'+rub(a.dep)+'</td><td>'+rub(a.minSale)+'</td></tr>';
+ table+='</tbody></table>';
+ const over5=q.plan.length-d.idx>5;
+ const head=esc(d.title)+(d.at||d.manualDay?' · '+esc(d.area):'');
+ const computed=p.listing?'Цена объявления '+rub(p.listing)+', после торга '+rub(q.net)+'. '+(q.cap>0?'Предельная цена покупки с учётом бюджета '+rub(q.cap)+'.':'При этих условиях достичь цели нельзя.'):'Цена продажи не задана. Сравнение учитывает только бюджет покупки.';
+ const disclaimer='Расчёт не гарантирует победу или перепродажу. Это информационный разбор без юридического заключения и официальной оценки.';
+ let out='<section class="sheet'+(d.manualDay?' tight':'')+'">'+top(1,'Расчёт участия')+'<div class="plabel">'+status+'</div>'+
+ '<h1>'+head+'</h1><p class="plead">'+esc(d.place)+' · '+esc(d.address)+'</p><div class="plinks">'+ext(cadlink(d.cad),d.cad+' · НСПД')+(d.url?ext(d.url,d.platform+' '+d.no):'')+'</div>'+
+ '<div class="ptarget"><div class="pupper">'+chosen+'</div><div class="pbig">'+rub(t.price)+'</div><div class="pline">'+t.start+' — '+t.end+' МСК</div><div class="pstatus">'+labelStatus(t,q,p)+'</div></div>'+
+ '<div class="pcells">'+money('Задаток',t.dep,d.rate?d.rate+'% от цены этапа':'по вводу')+money('Все вложения',t.total,'с расходами')+money('Продажа для '+n(p.k)+'×',t.minSale,'после торга')+money('Объявление',t.needed,'торг '+n(p.discount)+'%')+'</div>'+
+ '<div class="pinfo"><b>'+esc(d.status)+'. </b>'+highlight+'</div><h2>'+(over5?'Выбранные этапы':'Этапы снижения')+'</h2>'+table+
+ '<p class="pnote">'+(d.at?'Заявки на '+d.platform+' по состоянию на '+d.at+' МСК — '+(d.bids??'нет данных')+'. Лот может уйти раньше.':d.bids==null?'Количество заявок неизвестно. Условия вводились вручную.':'По данным автора на '+d.manualDay+' заявок — '+d.bids+'.')+' Выделен период расчёта. Цена может вырасти при конкуренции.</p>'+
+ '<h2>Как получены суммы</h2><p>Бюджет покупки '+rub(p.budget)+'. К цене этапа добавили '+rub(p.costs)+' расходов. Задаток учитываем в цене при зачёте. Для цели '+n(p.k)+'× умножили вложения на '+n(p.k)+'. Цену объявления рассчитали с запасом на торг '+n(p.discount)+'%.</p>'+
+ '<p class="pnote">'+computed+' Расходы условны. Включите свои налоги, содержание и продажу. Минимальные цены округлены вверх до рубля.</p>'+footer+'</section>';
+ out+='<section class="sheet second tight">'+top(2,'Проверка участка')+'<div class="plabel">'+esc(d.cad)+' · '+status+'</div><h1>'+esc(d.status)+'</h1>'+
+ '<div class="prisk">'+esc(d.reason)+'</div><h2>01 &nbsp; Документы и условия</h2><p>'+esc(d.checked)+'</p><p>'+esc(d.caution)+'</p>'+
+ '<h2>02 &nbsp; Границы и подъезд</h2><p>'+esc(d.location)+'</p><p class="pnote">'+(d.locationOK?'Положение участка отмечено автором как проверенное. ':'Границы по НСПД не подтверждены. ')+(d.at?'Подборка «Землемера» от 19.12.2026. ':'')+'Если ссылка откроет общий вид карты, вставьте кадастровый номер в поиск.</p>'+
+ '<h2>03 &nbsp; Проверка цен</h2><p>'+esc(d.market)+'</p>'+
+ d.comparison.map(a=>'<div class="pcomp"><b>'+esc(a[0])+'</b><span><strong>'+esc(a[1])+'. </strong>'+esc(a[2])+'</span></div>').join('')+
+ '<h2>До перечисления денег</h2><ol>'+d.checklist.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+
+ '<div class="prefs"><b>Источники и проверка</b><div class="plinks">'+sourceLinks(d)+'</div>'+mapCredits(d)+'</div><p class="pnote">'+disclaimer+'</p>'+footer+'</section>';
+ return out
+}
+
+function readOwn(){
+ const cad=byId('cad').value.trim(),link=byId('etp').value.trim();
+ if(!verifyCad(cad))throw Error('Проверьте кадастровый номер. Пример 50:38:0040292:188.');
+ let url='';
+ if(link&&!publicURL(link))throw Error('Для лота нужна открытая ссылка https без кодов доступа.');
+ if(link){
+  try{
+   const u=new URL(link);
+   if(u.protocol!=='https:'||u.hostname.length>75||u.username||u.password||!u.hostname.includes('.')||u.href.length>500||/\s/.test(link))throw Error();
+   url=u.href;
+  }catch{throw Error('Укажите публичную ссылку https на лот или оставьте поле пустым.')}
+ }
+ const periods=[];
+ for(const row of byId('ownRows').children){
+  const [a,b,v,z]=Array.from(row.querySelectorAll('input'),i=>i.value.trim());
+  const dt=s=>s.split('T')[0].split('-').reverse().join('.')+' '+s.split('T')[1];
+  if(!a||!b||a.length!==16||b.length!==16||a>=b||a.slice(0,4)<'2000'||b.slice(0,4)>'2100')throw Error('Укажите начало и конец каждого периода по Москве. Конец должен быть позже начала.');
+  let price=num(v,true),dep=z?num(z,true):null;
+  if(!price||(z&&(dep==null||dep>price)))throw Error('Проверьте цену и задаток. Задаток не должен превышать цену периода, его можно оставить пустым.');
+  periods.push([dt(a),dt(b),price,dep]);
+ }
+ periods.sort((a,b)=>toDate(a[0])-toDate(b[0]));
+ for(let i=1;i<periods.length;i++){
+  if(toDate(periods[i-1][1])>toDate(periods[i][0]))throw Error('Периоды не должны пересекаться. Проверьте даты и время.');
+  if(periods[i][2]>periods[i-1][2])throw Error('Цена растёт. Проверьте график публичного предложения на снижение.');
+ }
+ const idx=periods.findIndex(row=>toDate(row[1])>new Date());
+ if(idx<0)throw Error('Все введённые периоды завершились. Добавьте текущий или будущий этап.');
+ return reviewOwn({cad,url,periods,idx,at:null,bids:null,title:'Ваш участок',area:cad,place:'Ручной расчёт',platform:'ЭТП',no:url?new URL(url).hostname:'ссылка не указана',num:'03',address:'По введённым периодам',primary:[],comparison:[],
+ status:'Условия и данные нужно проверить',
+ reason:'Вы ввели параметры самостоятельно. Подлинность документов и статус торгов не проверялись. Проверьте даты и доступность участия до оплаты.',
+ checked:'Расчёт использует переданные вами суммы. Предполагается, что внесённый задаток будет зачтён в цену при покупке. Сверьте это условие в договоре.',
+ caution:'Проверьте срок фактического зачисления, размер задатка по каждому этапу, порядок выбора победителя и возможность возврата.',
+ location:'Сверьте номер и площадь участка на карте с извещением и сведениями о границах. Проверьте правовой и фактический доступ, дороги, лес и застройку на месте.',
+ market:'Вы указали собственные вводные. В этом режиме поиск сделок, объявлений и автоматическая сверка с НСПД не выполняются. Значения расчёта не подтверждают стоимость участка.',
+ checklist:['Уточнить право, долю, обременения, вид использования и границы.','Проверить зимой и летом проезд, коммуникации и расходы на подготовку участка.','Найти свежие независимые аналоги без повторов и сверить сроки торгов по первоисточнику.']});
+}
+function dirty(){
+ cases.own=null;set('ownError','');render()
+}
+function addLine(){
+ if(byId('ownRows').children.length>=20)return;
+ const item=document.createElement('div');item.className='ownLine';
+ item.innerHTML='<label>Начало, МСК<input type="datetime-local"></label><label>Конец, МСК<input type="datetime-local"></label><label>Цена, ₽<input type="text" inputmode="decimal" placeholder="120 000"></label><label>Задаток, ₽<input type="text" inputmode="decimal" placeholder="Если известен"></label><button class="remove" aria-label="Удалить этап">×</button>';
+ byId('ownRows').append(item);checkLines();
+}
+function checkLines(){
+ const count=byId('ownRows').children.length;
+ byId('addRow').disabled=count>=20;
+ document.querySelectorAll('.remove').forEach(el=>el.disabled=count<=1)
+}
+function changeLot(key){
+ state.id=key;state.all=false;state.idx=null;state.k=2;
+ document.querySelectorAll('[data-lot]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lot===key)));
+ reset();
+}
+function reset(){
+ for(const [key,val] of Object.entries({budget:'150 000',costs:'20 000',listing:'',discount:'15'}))byId(key).value=val;
+ state.idx=null;state.k=2;state.all=false;
+ document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==='2')));
+ render()
+}
+byId('lots').addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-lot]');if(btn&&btn.dataset.lot!==state.id)changeLot(btn.dataset.lot);
+});
+byId('factor').addEventListener('click',ev=>{
+ let el=ev.target.closest('[data-k]');if(!el)return;
+ state.k=Number(el.dataset.k);state.idx=null;
+ document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(x===el)));render()
+});
+function firstStep(){state.idx=null;render();byId('result').scrollIntoView({block:'nearest'})}
+byId('stages').addEventListener('click',ev=>{
+ if(ev.target.closest('#showAll')){state.all=!state.all;render();byId('showAll')?.focus({preventScroll:true});return}
+ const row=ev.target.closest('[data-index]');if(!row)return;
+ state.idx=Number(row.dataset.index);render();
+ document.querySelector('[data-select="'+state.idx+'"]')?.focus({preventScroll:true});
+ if(window.innerWidth<780)byId('result').scrollIntoView({block:'start'})
+});
+byId('result').addEventListener('click',ev=>{if(ev.target.closest('#goFirst'))firstStep();if(ev.target.closest('#applyReference')&&active()?.reference){byId('listing').value=n(active().reference);firstStep()}if(ev.target.closest('#stress')){byId('listing').value='300 000';firstStep()}});
+for(const key of ['budget','costs','listing','discount']){
+ let el=byId(key);
+ el.addEventListener('input',()=>{state.idx=null;render()});
+ el.addEventListener('blur',()=>{let x=num(el.value,key==='discount');if(x!=null)el.value=n(x)})
+}
+byId('reset').addEventListener('click',reset);byId('pick').addEventListener('click',firstStep);
+byId('custom').addEventListener('input',ev=>{
+ const el=ev.target,id=el.id;
+ if(['cad','etp','checkday'].includes(id)){
+  for(const key of ['confirmDocs','confirmGeo','confirmUse'])byId(key).checked=false;
+  for(const check of document.querySelectorAll('.adFields input[type=checkbox]'))check.checked=false;
+  byId('bidcount').value='';byId('bidtime').value=''
+ }
+ if(el.closest('.ownLine')||id==='docNote')byId('confirmDocs').checked=false;
+ if(['size','kind','geoUrl','areaUrl','geoNote'].includes(id))byId('confirmGeo').checked=false;
+ if(el.closest('.adFields')&&el.type!=='checkbox')el.closest('.adFields').querySelector('[type=checkbox]').checked=false;
+ dirty()
+});
+byId('ownRows').addEventListener('click',ev=>{const el=ev.target.closest('.remove');if(el&&!el.disabled){el.parentElement.remove();checkLines();byId('confirmDocs').checked=false;dirty()}});
+byId('addRow').addEventListener('click',()=>{addLine();byId('confirmDocs').checked=false;dirty()});
+byId('clearOwn').addEventListener('click',()=>{byId('cad').value=byId('etp').value='';clearReview();clearBulk();set('ownRows','');addLine();dirty()});
+byId('apply').addEventListener('click',()=>{
+ try{cases.own=readOwn();state.idx=null;state.all=false;set('ownError','');render();byId('calc').scrollIntoView({block:'start'})}
+ catch(e){set('ownError',esc(e.message))}
+});
+byId('print').addEventListener('click',()=>{if(state.ready)window.print()});
+
+initReview();initImport();addLine();changeLot(location.hash==='#review'?'own':'zar');
+if(location.hash==='#review')byId('custom').scrollIntoView({block:'start'});
+function quickDemo(){
+ const v=Number(byId('quickAsk').value);
+ byId('quickPrice').textContent=rub(v);byId('quickNet').textContent=rub(v*85/100);byId('quickLimit').textContent=rub(Math.floor(v*85/200-20000));
+ byId('quickAsk').setAttribute('aria-valuetext',rub(v));
+}
+byId('quickAsk').addEventListener('input',quickDemo);
+quickDemo();
+byId('qUse').addEventListener('click',()=>{
+ changeLot('zar');
+ byId('listing').value=n(Number(byId('quickAsk').value));
+ render();
+ byId('calc').scrollIntoView({block:'start'})
+});
+for(const el of document.querySelectorAll('[data-own]'))el.addEventListener('click',e=>{
+ e.preventDefault();if(!isCustom())changeLot('own');byId('custom').scrollIntoView({block:'start'})
+});
+for(const el of document.querySelectorAll('[data-proof]'))el.addEventListener('click',e=>{
+ e.preventDefault();if(!state.ready)changeLot('zar');byId('evidence').scrollIntoView({block:'start'})
+});
+byId('earlyPrint').addEventListener('click',()=>{if(state.ready)window.print()});
+
+</script>
+</body></html>
